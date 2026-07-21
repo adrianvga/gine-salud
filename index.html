@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica GineSalud | Especialistas en Ginecología</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f9f7fc;
+      color: #1e1a2b;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* HEADER / NAV */
+    header {
+      background: white;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 14px 0;
+    }
+
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #1e1a2b;
+    }
+    .logo span {
+      color: #b35b8c;
+    }
+    .logo i {
+      color: #b35b8c;
+      margin-right: 6px;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1e1a2b;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: #b35b8c;
+    }
+    .btn-cta {
+      background: #b35b8c;
+      color: white !important;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-cta:hover {
+      background: #9e4a78;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(145deg, #f2ecf5, #ffffff);
+      padding: 60px 0 70px;
+      border-bottom: 1px solid #ece4f0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .hero h1 i {
+      color: #b35b8c;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #3d3449;
+      margin-bottom: 28px;
+      max-width: 90%;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #e5d9ec;
+      color: #4a2c4a;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+    .hero-img {
+      background: #e3d5ea;
+      border-radius: 40px;
+      padding: 20px 10px;
+      text-align: center;
+      color: #4a2c4a;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.08);
+    }
+    .hero-img i {
+      font-size: 5rem;
+      opacity: 0.7;
+      margin: 10px 0;
+    }
+    .hero-img p {
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    /* SECCIÓN ESPECIALIDADES */
+    .section {
+      padding: 70px 0;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      color: #5d4b6b;
+      margin-bottom: 44px;
+      font-size: 1.05rem;
+      border-left: 4px solid #b35b8c;
+      padding-left: 18px;
+    }
+
+    .especialidades-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 28px;
+    }
+    .especialidad-card {
+      background: white;
+      border-radius: 30px;
+      padding: 28px 18px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+      transition: all 0.2s;
+      border: 1px solid #f0e8f5;
+    }
+    .especialidad-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 30px rgba(179, 91, 140, 0.08);
+      border-color: #d8bcd9;
+    }
+    .especialidad-card i {
+      font-size: 2.8rem;
+      color: #b35b8c;
+      margin-bottom: 12px;
+    }
+    .especialidad-card h3 {
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+    .especialidad-card p {
+      font-size: 0.9rem;
+      color: #4f3f5a;
+    }
+
+    /* EQUIPO MÉDICO (5 doctoras) */
+    .equipo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 30px;
+      margin-top: 10px;
+    }
+    .doctor-card {
+      background: white;
+      border-radius: 30px;
+      padding: 26px 14px 20px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.02);
+      border: 1px solid #ede6f2;
+      transition: 0.2s;
+    }
+    .doctor-card:hover {
+      border-color: #c8aacf;
+    }
+    .doctor-card .avatar {
+      background: #eee5f3;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      font-size: 2.6rem;
+      color: #4f2e52;
+    }
+    .doctor-card h4 {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .doctor-card .especialidad-tag {
+      font-size: 0.8rem;
+      background: #f1e8f7;
+      display: inline-block;
+      padding: 2px 16px;
+      border-radius: 30px;
+      margin-top: 6px;
+      color: #4a2c4a;
+      font-weight: 500;
+    }
+    .doctor-card p {
+      font-size: 0.85rem;
+      color: #4d3b58;
+      margin-top: 8px;
+    }
+
+    /* GALERÍA */
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+    .galeria-item {
+      background: #e4d6ec;
+      border-radius: 24px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #392a42;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      border: 1px solid transparent;
+    }
+    .galeria-item i {
+      margin-right: 10px;
+      font-size: 1.6rem;
+      opacity: 0.8;
+    }
+    .galeria-item:hover {
+      background: #d7c4e2;
+      border-color: #b35b8c;
+      transform: scale(1.01);
+    }
+
+    /* CONTACTO + FORM */
+    .contacto-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      background: white;
+      border-radius: 40px;
+      padding: 40px 45px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.02);
+      border: 1px solid #ede6f2;
+    }
+    .contacto-info h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .contacto-info i {
+      color: #b35b8c;
+      margin-right: 8px;
+      width: 24px;
+    }
+    .contacto-info p {
+      margin: 10px 0;
+      color: #2f263a;
+    }
+    .contacto-info .social {
+      margin-top: 20px;
+      display: flex;
+      gap: 16px;
+    }
+    .contacto-info .social a {
+      background: #f2ecf5;
+      color: #1e1a2b;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    .contacto-info .social a:hover {
+      background: #b35b8c;
+      color: white;
+    }
+
+    .formulario input, .formulario textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid #e2d6ea;
+      border-radius: 40px;
+      font-family: 'Inter', sans-serif;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+      background: #faf8fc;
+      transition: 0.2s;
+    }
+    .formulario input:focus, .formulario textarea:focus {
+      outline: none;
+      border-color: #b35b8c;
+      background: white;
+    }
+    .formulario textarea {
+      border-radius: 24px;
+      min-height: 120px;
+      resize: vertical;
+    }
+    .formulario button {
+      background: #b35b8c;
+      border: none;
+      color: white;
+      padding: 14px 36px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+    }
+    .formulario button:hover {
+      background: #9e4a78;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #1e1a2b;
+      color: #cbc0d4;
+      padding: 30px 0;
+      margin-top: 30px;
+      text-align: center;
+      border-top: 1px solid #3a2e47;
+    }
+    footer span {
+      color: #e1c9e0;
+    }
+
+    /* responsive */
+    @media (max-width: 800px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .contacto-wrapper {
+        grid-template-columns: 1fr;
+        padding: 30px 20px;
+      }
+      nav {
+        gap: 16px;
+        margin-top: 10px;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-flex">
+    <div class="logo">
+      <i class="fas fa-female"></i> Gine<span>Salud</span>
+    </div>
+    <nav>
+      <a href="#especialidades">Especialidades</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto" class="btn-cta"><i class="fas fa-calendar-check"></i> Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-badge"><i class="fas fa-heartbeat"></i>  Especialistas en ginecología</div>
+      <h1>Cuidado íntimo <br />con <i>excelencia</i> y calidez</h1>
+      <p>En GineSalud acompañamos a la mujer en cada etapa de su vida con un enfoque humano y tecnología de vanguardia.</p>
+      <a href="#contacto" class="btn-cta" style="display:inline-block; text-decoration:none;"><i class="fas fa-phone-alt"></i> Pedir cita</a>
+    </div>
+    <div class="hero-img">
+      <i class="fas fa-user-md"></i>
+      <p>+5 especialistas · +10 años de experiencia</p>
+      <div style="display:flex; justify-content:center; gap:10px; margin-top:10px;">
+        <i class="fas fa-check-circle" style="color:#6d3b6d;"></i>
+        <span>Confianza · Innovación · Cuidado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section class="section" id="especialidades">
+  <div class="container">
+    <h2 class="section-title"><i class="fas fa-stethoscope" style="color:#b35b8c;"></i> Especialidades en ginecología</h2>
+    <div class="section-sub">Atención integral para la salud femenina</div>
+    <div class="especialidades-grid">
+      <div class="especialidad-card"><i class="fas fa-baby"></i><h3>Ginecología obstétrica</h3><p>Embarazo, parto y posparto</p></div>
+      <div class="especialidad-card"><i class="fas fa-egg"></i><h3>Reproducción asistida</h3><p>Fertilidad y técnicas avanzadas</p></div>
+      <div class="especialidad-card"><i class="fas fa-uterus"></i><h3>Endocrinología ginecológica</h3><p>Regulación hormonal, menopausia</p></div>
+      <div class="especialidad-card"><i class="fas fa-female"></i><h3>Oncología ginecológica</h3><p>Detección y tratamiento</p></div>
+      <div class="especialidad-card"><i class="fas fa-heart"></i><h3>Salud sexual integral</h3><p>Asesoría y bienestar íntimo</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO MÉDICO (5 doctoras) -->
+<section class="section" id="equipo" style="background:#f5eff9;">
+  <div class="container">
+    <h2 class="section-title"><i class="fas fa-user-md" style="color:#b35b8c;"></i> Quiénes somos</h2>
+    <div class="section-sub">Cinco especialistas con vocación y excelencia</div>
+    <div class="equipo-grid">
+      <div class="doctor-card"><div class="avatar"><i class="fas fa-user-circle"></i></div><h4>Dra. Valeria Méndez</h4><span class="especialidad-tag">Ginecología obstétrica</span><p>+15 años de experiencia, parto humanizado.</p></div>
+      <div class="doctor-card"><div class="avatar"><i class="fas fa-user-circle"></i></div><h4>Dra. Mariana Ríos</h4><span class="especialidad-tag">Reproducción asistida</span><p>Especialista en fertilidad y técnicas ART.</p></div>
+      <div class="doctor-card"><div class="avatar"><i class="fas fa-user-circle"></i></div><h4>Dra. Laura Carvajal</h4><span class="especialidad-tag">Oncología ginecológica</span><p>Detección temprana y cirugía oncológica.</p></div>
+      <div class="doctor-card"><div class="avatar"><i class="fas fa-user-circle"></i></div><h4>Dra. Camila Herrera</h4><span class="especialidad-tag">Endocrinología</span><p>Menopausia, trastornos hormonales y metabolismo.</p></div>
+      <div class="doctor-card"><div class="avatar"><i class="fas fa-user-circle"></i></div><h4>Dra. Sofía Duarte</h4><span class="especialidad-tag">Salud sexual</span><p>Terapia sexual y bienestar integral.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="section" id="galeria">
+  <div class="container">
+    <h2 class="section-title"><i class="fas fa-images" style="color:#b35b8c;"></i> Galería</h2>
+    <div class="section-sub">Nuestras instalaciones y momentos de cuidado</div>
+    <div class="galeria-grid">
+      <div class="galeria-item"><i class="fas fa-clinic-medical"></i> Consultorios</div>
+      <div class="galeria-item"><i class="fas fa-ultrasound"></i> Ecografía 4D</div>
+      <div class="galeria-item"><i class="fas fa-hand-holding-heart"></i> Sala de partos</div>
+      <div class="galeria-item"><i class="fas fa-flask"></i> Laboratorio</div>
+      <div class="galeria-item"><i class="fas fa-notes-medical"></i> Área de consulta</div>
+      <div class="galeria-item"><i class="fas fa-smile"></i> Atención personalizada</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO + FORMULARIO -->
+<section class="section" id="contacto">
+  <div class="container">
+    <h2 class="section-title"><i class="fas fa-envelope" style="color:#b35b8c;"></i> Contacto</h2>
+    <div class="section-sub">Escríbenos, estamos para ayudarte</div>
+    <div class="contacto-wrapper">
+      <div class="contacto-info">
+        <h3>GineSalud</h3>
+        <p><i class="fas fa-map-pin"></i> Av. de la Salud 245, Consultorios 3-5</p>
+        <p><i class="fas fa-phone-alt"></i> +52 55 1234 5678</p>
+        <p><i class="fas fa-envelope"></i> contacto@ginesalud.mx</p>
+        <div class="social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p style="margin-top:24px; font-style:italic; color:#4f3f5a;"><i class="fas fa-clock"></i> Lun-Vie 8am - 8pm · Sáb 9am - 2pm</p>
+      </div>
+      <div class="formulario">
+        <form>
+          <input type="text" placeholder="Nombre completo" required />
+          <input type="email" placeholder="Correo electrónico" required />
+          <input type="tel" placeholder="Teléfono" />
+          <textarea placeholder="¿Cómo podemos ayudarte? (especialidad, cita, duda...)"></textarea>
+          <button type="submit"><i class="fas fa-paper-plane"></i> Enviar mensaje</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p><i class="fas fa-female" style="color:#b35b8c;"></i> GineSalud · Especialistas en ginecología · © 2026</p>
+    <p style="font-size:0.85rem; margin-top:6px; opacity:0.7;">Cuidado íntimo con excelencia · <span>5 doctoras especialistas</span></p>
+  </div>
+</footer>
+
+</body>
+</html>
